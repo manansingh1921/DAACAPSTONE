@@ -1,0 +1,52 @@
+
+[1/5] Sorting: merge sort vs insertion sort vs Python built-in sorted()
+  n=100   merge=    0.102 ms   insertion=     0.161 ms   built-in=   0.014 ms
+  n=500   merge=    0.602 ms   insertion=     4.329 ms   built-in=   0.103 ms
+  n=1000  merge=    1.243 ms   insertion=    14.969 ms   built-in=   0.213 ms
+  n=2000  merge=    2.760 ms   insertion=    63.973 ms   built-in=   0.473 ms
+  n=4000  merge=    5.613 ms   insertion=   235.728 ms   built-in=   1.022 ms
+
+[2/5] Knapsack DP: growth with n (C=200) and with capacity (n=200)
+  n=50   C=200  DP=    0.493 ms
+  n=100  C=200  DP=    0.860 ms
+  n=200  C=200  DP=    1.670 ms
+  n=400  C=200  DP=    3.433 ms
+  n=800  C=200  DP=    7.358 ms
+  n=200  C=50   DP=    0.417 ms
+  n=200  C=100  DP=    0.845 ms
+  n=200  C=200  DP=    1.745 ms
+  n=200  C=400  DP=    4.458 ms
+  n=200  C=800  DP=   12.895 ms
+  DP vs brute force (capacity 40):
+  n=10  DP=   0.0258 ms   brute force=     0.190 ms   same optimum: True
+  n=14  DP=   0.0349 ms   brute force=     0.884 ms   same optimum: True
+  n=18  DP=   0.0406 ms   brute force=     1.917 ms   same optimum: True
+
+[3/5] Dijkstra on random road networks (full single-source run)
+  V=100   E=164   Dijkstra=    0.045 ms
+  V=250   E=395   Dijkstra=    0.106 ms
+  V=500   E=792   Dijkstra=    0.318 ms
+  V=1000  E=1589  Dijkstra=    0.759 ms
+  V=1500  E=2393  Dijkstra=    1.095 ms
+
+[4/5] Distance matrix + nearest-neighbour TSP (500-location graph)
+  k=5    matrix (k+1 Dijkstra runs)=    1.555 ms   NN tour=  0.0046 ms
+  k=10   matrix (k+1 Dijkstra runs)=    3.664 ms   NN tour=  0.0100 ms
+  k=20   matrix (k+1 Dijkstra runs)=    6.852 ms   NN tour=  0.0323 ms
+  k=40   matrix (k+1 Dijkstra runs)=   17.930 ms   NN tour=  0.0951 ms
+  k=80   matrix (k+1 Dijkstra runs)=   28.777 ms   NN tour=  0.3849 ms
+  k=160  matrix (k+1 Dijkstra runs)=   61.186 ms   NN tour=  1.3207 ms
+
+[5/5] End-to-end pipeline, stage by stage
+  small 12 parcels / 10 nodes: selected 4 parcels, 4 stops, route 60.0 km | sorting=0.010 ms, knapsack_dp=0.017 ms, dijkstra_matrix=0.030 ms, nn_tsp=0.004 ms
+  large 200 parcels / 60 nodes: selected 23 parcels, 21 stops, route 236.7 km | sorting=0.177 ms, knapsack_dp=0.370 ms, dijkstra_matrix=0.643 ms, nn_tsp=0.027 ms
+  x-large 1000 parcels / 500 nodes: selected 144 parcels, 121 stops, route 1980.1 km | sorting=1.205 ms, knapsack_dp=16.043 ms, dijkstra_matrix=41.016 ms, nn_tsp=1.031 ms
+
+[Correctness evidence]
+  merge sort == sorted() on 1000 parcels          : True
+  Dijkstra == Bellman-Ford (300 nodes, 4 sources) : True
+  DP optimum == brute force (n=8..14)             : True
+  DP minus greedy value over 30 instances         : mean 3.8, min 0, DP better in 14/30
+  NN tour / optimal tour (30 instances, 7 stops)  : mean 1.041, worst 1.219, optimal in 14/30
+
+Charts and benchmark_results.json saved in ./results
